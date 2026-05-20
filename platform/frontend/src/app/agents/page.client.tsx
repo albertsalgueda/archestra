@@ -2,7 +2,7 @@
 
 import { type AgentType, type archestraApiTypes, E2eTestId } from "@shared";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
-import { ChevronDown, ChevronUp, Plus, Upload } from "lucide-react";
+import { ChevronDown, ChevronUp, LayoutGrid, Plus, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -15,6 +15,7 @@ import {
   ActiveFilterBadges,
   AgentScopeFilter,
 } from "@/components/agent-scope-filter";
+import { AgentTemplateCatalogDialog } from "@/components/agent-template-catalog-dialog";
 import {
   ConnectDialog,
   ConnectDialogSection,
@@ -201,6 +202,7 @@ function Agents({ initialData }: { initialData?: AgentsInitialData }) {
     [cloneAgent],
   );
   const [isImportDialogOpen, setIsImportDialogOpen] = useState(false);
+  const [isTemplateCatalogOpen, setIsTemplateCatalogOpen] = useState(false);
   const exportAgent = useExportAgent();
 
   // Handle 'create' URL parameter to open the Create Agent dialog
@@ -490,6 +492,14 @@ function Agents({ initialData }: { initialData?: AgentsInitialData }) {
             <PermissionButton
               variant="outline"
               permissions={{ agent: ["create"] }}
+              onClick={() => setIsTemplateCatalogOpen(true)}
+            >
+              <LayoutGrid className="mr-2 h-4 w-4" />
+              From Template
+            </PermissionButton>
+            <PermissionButton
+              variant="outline"
+              permissions={{ agent: ["create"] }}
               onClick={() => setIsImportDialogOpen(true)}
             >
               <Upload className="mr-2 h-4 w-4" />
@@ -591,6 +601,11 @@ function Agents({ initialData }: { initialData?: AgentsInitialData }) {
               open={isImportDialogOpen}
               onOpenChange={setIsImportDialogOpen}
               onSuccess={() => {}}
+            />
+
+            <AgentTemplateCatalogDialog
+              open={isTemplateCatalogOpen}
+              onOpenChange={setIsTemplateCatalogOpen}
             />
           </div>
         </div>
